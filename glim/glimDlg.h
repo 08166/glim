@@ -28,36 +28,31 @@ public:
 protected:
 	HICON m_hIcon;
 
-	CPoint m_pts[3]; // 사용자가 클릭한 좌표 저장
-	int m_nClickCount; // 현재 등록된 점 수 (0-3)
+	CPoint m_pts[3]; 
+	int m_nClickCount;
 
-	double m_dCx, m_dCy; // 세점으로 계산된 외접원의 중심과 반지름
+	double m_dCx, m_dCy; 
 	double m_dRadius;
-	bool m_bCircleValid; // 외접원이 유효한지 (세 점이 일직선이면 false)
+	bool m_bCircleValid;
 
 	int m_nDraggedPoint;
 
-	int m_nDotRadius; // 클릭 지점 작은 원의 반지름
-	int m_nDotThickness; // 클릭 지점 작은 원의 테두리 두께
+	int m_nDotRadius; 
+	int m_nDotThickness;
 	
-	volatile LONG m_bThreadRunning; // 스레드 실행 중 여부 
+	volatile LONG m_bThreadRunning;
 
-	// 세 점으로 외접원 계산
 	bool CalcCircumscribedCircle(CPoint p1, CPoint p2, CPoint p3, double& cx, double& cy, double& radius);
 
 	bool isInCircle(int x, int y, int nXCenter, int nYCenter, int nRadius);
 
-	// Ellipse 금지 -> Polyline 으로 원 직접 그리기
 	void drawFilledDot(unsigned char* fm, int stride, int fmW, int fmH,int cx, int cy, int nRadius, int nVal);
 	void drawCircle(unsigned char* fm, int stride, int fmW, int fmH, int cx, int cy, int nRadius, int penWidth, int nVal);
 
-	// 좌표 static Test 갱신
 	void UpdateCoordDisplay();
 
-	// 드로잉 영역 rect 반환 (다이얼로그 상단 - 컨트롤 위)
 	CRect GetDrawingRect();
 
-	// 랜덤 이동 워커 스레드 (static: 스레드 진입점은 멤버 함수 불가)
 	static UINT RandomMoveThread(LPVOID pParam);
 
 
